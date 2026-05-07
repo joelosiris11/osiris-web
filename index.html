@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0306" />
+  <title>OSIRIS — Joel O. Pena</title>
+  <meta name="description" content="Joel O. Pena — Full-stack engineer building bots, bridges, and brain-grade systems that don't sleep." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a0306'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='monospace' font-size='44' font-weight='900' fill='%23ff3344'%3EO%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="loader-bar"><span></span></div>
+    <div class="loader-text">OSIRIS / 機 / 0%</div>
+  </div>
+
+  <!-- Persistent fixed canvas — shows current cinematic frame, stays on last frame after pin -->
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-overlay"></div>
+
+  <header class="nav" id="nav">
+    <a href="#cinematic" class="nav-logo" data-cursor="link">
+      <span class="nav-logo-mark">機</span>
+      <span class="nav-logo-text">OSIRIS</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" data-cursor="link">ABOUT</a>
+      <a href="#projects" data-cursor="link">WORK</a>
+      <a href="#skills" data-cursor="link">STACK</a>
+      <a href="#contact" data-cursor="link">CONTACT</a>
+    </nav>
+    <a href="#contact" class="nav-cta" data-cursor="link">
+      <span class="nav-cta-dot"></span> LET'S TALK
+    </a>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════
+         CINEMATIC: ONE pinned section, scrub through 146 frames.
+         At progress 0   → frame 0 (osirisA composition, "hero")
+         Progress 0–50%  → video1 frames (osirisA → osirisB)
+         At progress 50% → frame 73 (osirisB, "bridge")
+         Progress 50–100% → video2 frames (osirisB → empty fondo)
+         At progress 100% → frame 145 (empty fondo, "stage")
+         Then pin releases and content begins.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="cinematic" id="cinematic">
+      <!-- UI A: OPENING (visible during start, fades out as video1 starts) -->
+      <div class="cinematic-ui cinematic-ui--opening">
+        <div class="overline">
+          <span class="overline-line"></span>
+          <span class="overline-text overline-text--yellow">FULL-STACK ENGINEER · DOMINICAN REPUBLIC · 2026</span>
+        </div>
+        <h1 class="display-title">
+          <span class="display-line"><span class="display-line-inner">NO RULES.</span></span>
+          <span class="display-line"><span class="display-line-inner">NO LIMITS.</span></span>
+        </h1>
+        <p class="display-sub">
+          Joel O. Pena — building bots, bridges, and brain-grade systems that don't sleep.
+        </p>
+        <div class="scrollhint">
+          <span>SCROLL</span>
+          <svg viewBox="0 0 24 40" width="14" height="22"><path d="M12 4v32M4 28l8 8 8-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <!-- UI B: BRIDGE (visible mid-scrub, between video1 and video2) -->
+      <div class="cinematic-ui cinematic-ui--bridge">
+        <div class="overline">
+          <span class="overline-line overline-line--red"></span>
+          <span class="overline-text overline-text--red">機 · OPERATIVE · 機</span>
+        </div>
+        <h2 class="display-title display-title--mid">
+          <span class="display-line"><span class="display-line-inner">WALK THE</span></span>
+          <span class="display-line"><span class="display-line-inner">EDGE.</span></span>
+        </h2>
+        <p class="display-sub">
+          From WhatsApp bots whispering to AI orchestrators, to Unity worlds and homebrew firmware. The blade is generalist; the cuts are precise.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ CONTENT (sólo aparece después del cinemático, sobre el canvas fijo) ═══ -->
+    <div class="stage" id="stage">
+      <section class="section about" id="about">
+        <div class="section-grid">
+          <div class="about-text">
+            <div class="overline">
+              <span class="overline-num">01</span>
+              <span class="overline-text">ABOUT</span>
+            </div>
+            <h2 class="section-title">Operativo desde RD.</h2>
+            <p class="section-body">
+              Soy <strong>Joel O. Pena</strong>. Construyo plataformas que integran IA con la vida real:
+              bots de WhatsApp que entienden contexto, sistemas multi-tenant para agencias,
+              firmware homebrew para robots, juegos coop con netcode propio.
+            </p>
+            <p class="section-body section-body--muted">
+              Si una pieza no existe, la fabrico. Si existe pero no encaja, la reescribo.
+              Los stacks son herramientas — el producto es lo que importa.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <span class="stat-num" data-target="20">0</span><span class="stat-num-suffix">+</span>
+                <span class="stat-label">Proyectos en producción</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-target="7">0</span>
+                <span class="stat-label">Lenguajes activos</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-target="24">0</span><span class="stat-num-suffix">/7</span>
+                <span class="stat-label">Uptime obsesivo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-portrait">
+            <div class="about-portrait-frame">
+              <img src="/assets/osirisA.png" alt="Retrato de Joel O. Pena" loading="lazy" decoding="async" />
+            </div>
+            <div class="about-portrait-tags">
+              <span>機 KATANA UNIT</span>
+              <span>SYS / DR</span>
+              <span>EST. 2010</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="overline">
+          <span class="overline-num">02</span>
+          <span class="overline-text">SELECTED WORK</span>
+        </div>
+        <h2 class="section-title">Cosas que respiran solas.</h2>
+
+        <div class="project-grid">
+          <article class="project" data-cursor="link" style="--accent: #ff3344">
+            <div class="project-num">P/01</div>
+            <h3 class="project-name">ZEUS</h3>
+            <p class="project-tag">WhatsApp Monitor · AI Orchestrator</p>
+            <p class="project-desc">Bot multi-conversación con persistencia de briefing, parser financiero (BHD/Banreservas/Popular) y dashboard mobile.</p>
+            <div class="project-stack"><span>Node</span><span>Baileys</span><span>SQLite</span><span>Kimi K2</span></div>
+          </article>
+
+          <article class="project" data-cursor="link" style="--accent: #f5c518">
+            <div class="project-num">P/02</div>
+            <h3 class="project-name">ORION</h3>
+            <p class="project-tag">AI Platform · Multi-tenant</p>
+            <p class="project-desc">Orquestador con Kimi K2.6 + workers Gemini 3 Flash. Agentes Marketing/Ventas/RRSS para empresas.</p>
+            <div class="project-stack"><span>Node</span><span>Ollama Cloud</span><span>SQLite</span><span>Express</span></div>
+          </article>
+
+          <article class="project" data-cursor="link" style="--accent: #00d4aa">
+            <div class="project-num">P/03</div>
+            <h3 class="project-name">LLUVIA</h3>
+            <p class="project-tag">Co-op Shooter · Unity 2022</p>
+            <p class="project-desc">Boss progression multi-tótem, NavMesh dinámico, spawn tuning. Photon Fusion 2 con netcode authoritative.</p>
+            <div class="project-stack"><span>Unity</span><span>C#</span><span>Photon</span><span>NavMesh</span></div>
+          </article>
+
+          <article class="project" data-cursor="link" style="--accent: #4f9eff">
+            <div class="project-num">P/04</div>
+            <h3 class="project-name">VECTOR BRAIN GO</h3>
+            <p class="project-tag">CFW · Anki Vector Robot</p>
+            <p class="project-desc">Firmware custom 16MB Go ARM con LLM local, gRPC al gateway, wake word + dashboard web a bordo del robot.</p>
+            <div class="project-stack"><span>Go</span><span>gRPC</span><span>Gemini</span><span>SQLite</span></div>
+          </article>
+
+          <article class="project" data-cursor="link" style="--accent: #c75bff">
+            <div class="project-num">P/05</div>
+            <h3 class="project-name">MULTICA</h3>
+            <p class="project-tag">Linear-clone · AI Coding Teammates</p>
+            <p class="project-desc">Self-hosted issue tracker con agentes Kimi K2.6 / Qwen Coder asignables. Bridge Zeus↔Multica para delegar tareas por chat.</p>
+            <div class="project-stack"><span>Go</span><span>Next.js</span><span>pgvector</span><span>Ollama</span></div>
+          </article>
+
+          <article class="project" data-cursor="link" style="--accent: #ff8c42">
+            <div class="project-num">P/06</div>
+            <h3 class="project-name">SINGFAST</h3>
+            <p class="project-tag">PDF Signer · Self-hosted</p>
+            <p class="project-desc">Firma de PDFs vía drag-and-drop, tunnel Cloudflare, dominio propio. Cero dependencias de servicios cloud.</p>
+            <div class="project-stack"><span>Node</span><span>pdf-lib</span><span>Caddy</span><span>Cloudflare</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section skills" id="skills">
+        <div class="overline">
+          <span class="overline-num">03</span>
+          <span class="overline-text">STACK</span>
+        </div>
+        <h2 class="section-title">Toolbox.</h2>
+
+        <div class="skill-cols">
+          <div class="skill-col">
+            <h3 class="skill-col-title">Backend</h3>
+            <ul class="skill-list">
+              <li>Node.js</li><li>Go</li><li>Bun</li><li>Express</li><li>Postgres</li><li>SQLite</li><li>Redis</li><li>gRPC</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3 class="skill-col-title">Frontend</h3>
+            <ul class="skill-list">
+              <li>Vanilla JS</li><li>React</li><li>Next.js</li><li>Three.js</li><li>GSAP</li><li>Tailwind</li><li>SwiftUI</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3 class="skill-col-title">AI / Agents</h3>
+            <ul class="skill-list">
+              <li>Kimi K2.6</li><li>Gemini</li><li>Claude API</li><li>Ollama</li><li>Tool-loops</li><li>RAG / pgvector</li><li>Whisper</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3 class="skill-col-title">DevOps</h3>
+            <ul class="skill-list">
+              <li>Linux VPS</li><li>PM2 / systemd</li><li>Cloudflare tunnels</li><li>Docker Compose</li><li>Caddy</li><li>cron</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3 class="skill-col-title">Hardware</h3>
+            <ul class="skill-list">
+              <li>Anki Vector CFW</li><li>Switch CFW</li><li>Raspberry Pi</li><li>GPD Win 3 server</li><li>Home automation</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="overline">
+          <span class="overline-num">04</span>
+          <span class="overline-text">CONTACT</span>
+        </div>
+        <h2 class="display-title display-title--contact">
+          <span class="display-line"><span class="display-line-inner">LET'S BUILD</span></span>
+          <span class="display-line"><span class="display-line-inner">SOMETHING.</span></span>
+        </h2>
+        <p class="display-sub">
+          Para builds que no duermen, bridges entre stacks improbables, o agentes que respondan en WhatsApp como si fueran personas.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:joelosiris11@gmail.com" class="contact-btn contact-btn--primary" data-cursor="link">
+            <span>joelosiris11@gmail.com</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://wa.me/18299039853" class="contact-btn" data-cursor="link" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://github.com/joelosiris11" class="contact-btn" data-cursor="link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <footer class="footer">
+          <span>© 2026 OSIRIS — JOEL O. PENA</span>
+          <span>Built with sleepless nights · DR</span>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <a class="skip-link" href="#about">Skip intro</a>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
